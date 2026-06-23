@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    @apply bg-whatsapp-bg text-whatsapp-text font-whatsapp;
+    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #374248;
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4a545c;
+  }
+}
+
+@layer components {
+  .chat-bubble-sent {
+    @apply bg-whatsapp-bubble text-whatsapp-text rounded-lg px-4 py-2 max-w-[65%] self-end relative;
+  }
+  
+  .chat-bubble-received {
+    @apply bg-whatsapp-bubble-received text-whatsapp-text rounded-lg px-4 py-2 max-w-[65%] self-start relative;
+  }
+  
+  .sidebar-item {
+    @apply hover:bg-[#2A3942] cursor-pointer transition-colors duration-200;
+  }
+  
+  .input-field {
+    @apply bg-whatsapp-input text-whatsapp-text placeholder-whatsapp-text-secondary rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-whatsapp-green;
+  }
+}
+
+/* Animation for messages */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-enter {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Profile Modal Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
