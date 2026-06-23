@@ -5,7 +5,7 @@ A highly scalable, modular, and containerized real-time chat backend built with 
 ## 🏗️ Architecture Overview
 
 This application separates infrastructure concerns from business logic using a clean, multi-package Go layout and Docker Compose.
-
+```text
 ┌────────────┐   HTTP/WS   ┌──────────────────────────────────┐
 │   Client   │ ──────────▶ │   Go API (Gin)                  │
 │  (Browser) │             │  - JWT Auth                     │
